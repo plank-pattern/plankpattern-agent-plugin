@@ -1,0 +1,26 @@
+{
+  "name": "plank-pattern",
+  "version": "0.1.0",
+  "description": "Connects to Plank & Pattern's remote MCP server (https://plankpattern.co/mcp, OAuth sign-in) to search the furniture catalogue, author and compile .kdl designs, and manage or export woodworking projects.",
+  "author": {
+    "name": "Plank & Pattern",
+    "url": "https://plankpattern.co"
+  },
+  "homepage": "https://plankpattern.co/agents",
+  "repository": "https://github.com/plank-pattern/plankpattern-agent-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "woodworking",
+    "furniture",
+    "cad",
+    "kdl",
+    "cut-list",
+    "plank-pattern"
+  ],
+  "mcpServers": {
+    "plank-pattern": {
+      "type": "http",
+      "url": "https://plankpattern.co/mcp"
+    }
+  }
+}

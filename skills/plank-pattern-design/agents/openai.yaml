@@ -1,0 +1,15 @@
+interface:
+  display_name: "Plank & Pattern Design"
+  short_description: "Design, customise, compile, and export wooden furniture projects via Plank & Pattern MCP."
+  default_prompt: "Help me design a custom wooden bookshelf with Plank & Pattern and export its cut list."
+
+policy:
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "plank-pattern"
+      description: "Plank & Pattern remote MCP server for furniture catalogue search, .kdl design compilation, project management, and cut-list/fabrication-pack export."
+      transport: "streamable_http"
+      url: "https://plankpattern.co/mcp"

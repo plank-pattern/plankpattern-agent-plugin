@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "plank-pattern": {
+      "type": "http",
+      "url": "https://plankpattern.co/mcp"
+    }
+  }
+}
