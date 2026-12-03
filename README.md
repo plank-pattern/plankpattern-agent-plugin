@@ -17,6 +17,20 @@ See [plankpattern.co/agents](https://plankpattern.co/agents) and [plankpattern.c
 
 **Server URL:** `https://plankpattern.co/mcp` (Streamable HTTP, OAuth 2.1 — sign in with your Plank & Pattern account when prompted; no API keys or static tokens).
 
+### Claude (claude.ai, Claude Desktop, Cowork)
+
+**Add the plugin marketplace (plugin + `plank-pattern-design` skill):**
+
+1. Open **Customize → Plugins** in Claude (web, Claude Desktop, or Cowork).
+2. Add this marketplace repository URL: `https://github.com/plank-pattern/plankpattern-agent-plugin`.
+3. Install **Plank & Pattern** and complete OAuth sign-in when prompted.
+
+**Or add the remote MCP connector directly:**
+
+1. Open **Customize → Connectors → + → Add custom connector**.
+2. Set **Name** to `Plank & Pattern` and **Remote MCP Server URL** to `https://plankpattern.co/mcp`.
+3. Choose **Connect** and sign in with your Plank & Pattern account over OAuth 2.1. Once connected, it syncs across claude.ai web, Claude Desktop, mobile, and Cowork.
+
 ### Claude Code
 
 ```sh
@@ -26,6 +40,48 @@ claude mcp add --transport http plank-pattern https://plankpattern.co/mcp
 Then run `/mcp` inside Claude Code and choose **Authenticate** to sign in and approve the connection. Claude Code receives the `plank-pattern-design` skill directly from the server over MCP.
 
 You can also install this repository via Claude Code's plugin marketplace using `.claude-plugin/marketplace.json`.
+
+### ChatGPT (chatgpt.com)
+
+1. Open **Apps / Connectors** in ChatGPT (if required by your workspace, enable **Developer Mode** under **Settings → Security & Login / Advanced Settings** first).
+2. Select **`+` → Add custom MCP server**.
+3. Set **Name** to `Plank & Pattern`, **Server URL** to `https://plankpattern.co/mcp`, and **Auth** to **OAuth**.
+4. Acknowledge the prompt and complete OAuth sign-in with your Plank & Pattern account.
+
+### Codex CLI
+
+Add [`configs/codex.toml`](configs/codex.toml) to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.plank-pattern]
+url = "https://plankpattern.co/mcp"
+```
+
+Then run `codex mcp login plank-pattern`.
+
+### Antigravity
+
+Install the plugin directly (includes both the `plank-pattern` MCP server via `mcp_config.json` and the `plank-pattern-design` skill):
+
+```sh
+agy plugin install https://github.com/plank-pattern/plankpattern-agent-plugin
+```
+
+Or install interactively with `/plugin` inside an Antigravity session, or via **Customizations → Marketplace** in the Antigravity App.
+
+For a global MCP-only fallback, add [`configs/antigravity.mcp_config.json`](configs/antigravity.mcp_config.json) to `~/.gemini/config/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "plank-pattern": {
+      "url": "https://plankpattern.co/mcp"
+    }
+  }
+}
+```
+
+Inspect active tools under **Additional Options (...) → MCP Servers** and sign in via OAuth 2.1 when prompted.
 
 ### VS Code + GitHub Copilot
 
@@ -62,31 +118,6 @@ Add [`configs/cursor.mcp.json`](configs/cursor.mcp.json) to `~/.cursor/mcp.json`
 }
 ```
 
-### Codex CLI
-
-Add [`configs/codex.toml`](configs/codex.toml) to `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.plank-pattern]
-url = "https://plankpattern.co/mcp"
-```
-
-Then run `codex mcp login plank-pattern`.
-
-### Gemini CLI
-
-Add [`configs/gemini-cli.settings.json`](configs/gemini-cli.settings.json) to `settings.json`, or install the extension via `gemini-extension.json`:
-
-```json
-{
-  "mcpServers": {
-    "plank-pattern": {
-      "httpUrl": "https://plankpattern.co/mcp"
-    }
-  }
-}
-```
-
 ### Generic Streamable HTTP MCP client
 
 ```json
@@ -111,12 +142,12 @@ Add [`configs/gemini-cli.settings.json`](configs/gemini-cli.settings.json) to `s
 | Path | Purpose |
 | --- | --- |
 | `plugin.json`, `mcp.json` | Agent Plugins 1.0 manifest and MCP server config (VS Code, Copilot CLI, Cursor, OpenAI) |
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code plugin and self-hosted marketplace manifests |
+| `mcp_config.json` | Antigravity native plugin MCP server config (discovered alongside `plugin.json` and `skills/`) |
+| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude & Claude Code plugin and self-hosted marketplace manifests |
 | `.cursor-plugin/plugin.json` | Cursor Marketplace plugin manifest |
-| `gemini-extension.json` | Gemini CLI extension manifest |
 | `server.json` | Official MCP Registry manifest (`co.plankpattern/plank-pattern`) |
 | `skills/plank-pattern-design/SKILL.md` | Bundled `plank-pattern-design` skill (plus `agents/openai.yaml`) |
-| `configs/` | Ready-to-copy client configuration snippets |
+| `configs/` | Ready-to-copy client configuration snippets (Antigravity, Codex CLI, Cursor, VS Code) |
 | `llms-install.md` | Step-by-step setup guide for coding agents |
 
 ## License

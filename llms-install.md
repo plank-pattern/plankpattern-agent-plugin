@@ -13,12 +13,40 @@ Follow these steps to connect a user's MCP-capable client to the Plank & Pattern
 
 ## Client configuration
 
-1. **Claude Code:**
+1. **Claude (claude.ai, Claude Desktop, Cowork):**
+   - **Plugin marketplace:** Open **Customize → Plugins**, add `https://github.com/plank-pattern/plankpattern-agent-plugin`, install **Plank & Pattern**, and complete OAuth sign-in.
+   - **Direct remote MCP connector:** Open **Customize → Connectors → + → Add custom connector**, set **Name** to `Plank & Pattern` and **Remote MCP Server URL** to `https://plankpattern.co/mcp`, then click **Connect** to complete OAuth sign-in (syncs across web, Claude Desktop, mobile, and Cowork).
+2. **Claude Code:**
    ```sh
    claude mcp add --transport http plank-pattern https://plankpattern.co/mcp
    ```
    Ask the user to run `/mcp` and choose **Authenticate**.
-2. **VS Code + Copilot (`.vscode/mcp.json`):**
+3. **ChatGPT (chatgpt.com):**
+   Open **Apps / Connectors** (enable **Developer Mode** under **Settings → Security & Login / Advanced Settings** if required by the workspace) → **`+` → Add custom MCP server**, set **Name** to `Plank & Pattern`, **Server URL** to `https://plankpattern.co/mcp`, and **Auth** to **OAuth**, then acknowledge the prompt and complete OAuth sign-in.
+4. **Codex CLI (`~/.codex/config.toml`):**
+   ```toml
+   [mcp_servers.plank-pattern]
+   url = "https://plankpattern.co/mcp"
+   ```
+   Ask the user to run `codex mcp login plank-pattern`.
+5. **Antigravity:**
+   Install the plugin (bundles `mcp_config.json` and `skills/plank-pattern-design/SKILL.md`):
+   ```sh
+   agy plugin install https://github.com/plank-pattern/plankpattern-agent-plugin
+   ```
+   Or run `/plugin` inside a session / open **Customizations → Marketplace** in the Antigravity App.
+   Global MCP fallback (`~/.gemini/config/mcp_config.json`):
+   ```json
+   {
+     "mcpServers": {
+       "plank-pattern": {
+         "url": "https://plankpattern.co/mcp"
+       }
+     }
+   }
+   ```
+   Inspect active tools under **Additional Options (...) → MCP Servers**.
+6. **VS Code + Copilot (`.vscode/mcp.json`):**
    ```json
    {
      "servers": {
@@ -29,28 +57,12 @@ Follow these steps to connect a user's MCP-capable client to the Plank & Pattern
      }
    }
    ```
-3. **Cursor (`~/.cursor/mcp.json` or `.cursor/mcp.json`):**
+7. **Cursor (`~/.cursor/mcp.json` or `.cursor/mcp.json`):**
    ```json
    {
      "mcpServers": {
        "plank-pattern": {
          "url": "https://plankpattern.co/mcp"
-       }
-     }
-   }
-   ```
-4. **Codex CLI (`~/.codex/config.toml`):**
-   ```toml
-   [mcp_servers.plank-pattern]
-   url = "https://plankpattern.co/mcp"
-   ```
-   Ask the user to run `codex mcp login plank-pattern`.
-5. **Gemini CLI (`settings.json`):**
-   ```json
-   {
-     "mcpServers": {
-       "plank-pattern": {
-         "httpUrl": "https://plankpattern.co/mcp"
        }
      }
    }
