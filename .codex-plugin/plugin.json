@@ -1,0 +1,22 @@
+{
+  "name": "plank-pattern",
+  "version": "0.1.0",
+  "description": "Design, customise, compile, and export wooden furniture projects with Plank & Pattern over remote MCP, bundled with the plank-pattern-design authoring skill.",
+  "author": {
+    "name": "Plank & Pattern",
+    "url": "https://plankpattern.co"
+  },
+  "homepage": "https://plankpattern.co/agents",
+  "repository": "https://github.com/plank-pattern/plankpattern-agent-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "woodworking",
+    "furniture",
+    "cad",
+    "kdl",
+    "cut-list",
+    "plank-pattern"
+  ],
+  "mcpServers": "./mcp.json",
+  "skills": "./skills/"
+}

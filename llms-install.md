@@ -1,78 +1,76 @@
-# Installing Plank & Pattern MCP (for AI coding agents)
+# Plank & Pattern — Plugin & MCP Install Reference
 
-Follow these steps to connect a user's MCP-capable client to the Plank & Pattern remote MCP server. Nothing needs to be cloned, built, or run locally.
+- **MCP URL:** `https://plankpattern.co/mcp` (Streamable HTTP, OAuth 2.1, no API keys)
+- **Plugin repo:** `https://github.com/plank-pattern/plankpattern-agent-plugin`
+- **Server key:** `plank-pattern`
 
-## Connection details
+## Safety rules
 
-- **Server name:** `plank-pattern` (registry ID: `co.plankpattern/plank-pattern`)
-- **Transport:** Streamable HTTP (`streamable-http` / `http`)
-- **Endpoint URL:** `https://plankpattern.co/mcp`
-- **Authentication:** OAuth 2.1 (PKCE S256; supports CIMD and Dynamic Client Registration). Unauthenticated requests return `401` with `WWW-Authenticate: Bearer ... resource_metadata=...` so the client discovers the authorization server automatically.
-- **Scopes:** `pnp:read` (catalogue search, language reference, compile, read/export own projects) and `pnp:author` (create/edit own projects, diary notes, proposals, confirm-gated publishing).
-- **Documentation:** `https://plankpattern.co/agents/docs?format=md`
+- Never run `curl | sh`, `npx`, or `uvx`; nothing builds or runs locally.
+- Ask the user before running CLI commands or editing global config files.
+- Install **EITHER** the plugin **OR** standalone MCP — **never both** (avoids duplicate tools).
+- Merge `plank-pattern` into existing JSON configs; never overwrite unrelated entries.
 
-## Client configuration
+## Setup by client
 
-1. **Claude (claude.ai, Claude Desktop, Cowork):**
-   - **Plugin marketplace:** Open **Customize → Plugins**, add `https://github.com/plank-pattern/plankpattern-agent-plugin`, install **Plank & Pattern**, and complete OAuth sign-in.
-   - **Direct remote MCP connector:** Open **Customize → Connectors → + → Add custom connector**, set **Name** to `Plank & Pattern` and **Remote MCP Server URL** to `https://plankpattern.co/mcp`, then click **Connect** to complete OAuth sign-in (syncs across web, Claude Desktop, mobile, and Cowork).
-2. **Claude Code:**
-   ```sh
-   claude mcp add --transport http plank-pattern https://plankpattern.co/mcp
-   ```
-   Ask the user to run `/mcp` and choose **Authenticate**.
-3. **ChatGPT (chatgpt.com):**
-   Open **Apps / Connectors** (enable **Developer Mode** under **Settings → Security & Login / Advanced Settings** if required by the workspace) → **`+` → Add custom MCP server**, set **Name** to `Plank & Pattern`, **Server URL** to `https://plankpattern.co/mcp`, and **Auth** to **OAuth**, then acknowledge the prompt and complete OAuth sign-in.
-4. **Codex CLI (`~/.codex/config.toml`):**
-   ```toml
-   [mcp_servers.plank-pattern]
-   url = "https://plankpattern.co/mcp"
-   ```
-   Ask the user to run `codex mcp login plank-pattern`.
-5. **Antigravity:**
-   Install the plugin (bundles `mcp_config.json` and `skills/plank-pattern-design/SKILL.md`):
-   ```sh
-   agy plugin install https://github.com/plank-pattern/plankpattern-agent-plugin
-   ```
-   Or run `/plugin` inside a session / open **Customizations → Marketplace** in the Antigravity App.
-   Global MCP fallback (`~/.gemini/config/mcp_config.json`):
-   ```json
-   {
-     "mcpServers": {
-       "plank-pattern": {
-         "url": "https://plankpattern.co/mcp"
-       }
-     }
-   }
-   ```
-   Inspect active tools under **Additional Options (...) → MCP Servers**.
-6. **VS Code + Copilot (`.vscode/mcp.json`):**
-   ```json
-   {
-     "servers": {
-       "plank-pattern": {
-         "type": "http",
-         "url": "https://plankpattern.co/mcp"
-       }
-     }
-   }
-   ```
-7. **Cursor (`~/.cursor/mcp.json` or `.cursor/mcp.json`):**
-   ```json
-   {
-     "mcpServers": {
-       "plank-pattern": {
-         "url": "https://plankpattern.co/mcp"
-       }
-     }
-   }
-   ```
+### Claude Code
+Primary (plugin marketplace — MCP + skill):
+```sh
+claude plugin marketplace add plank-pattern/plankpattern-agent-plugin
+claude plugin install plank-pattern@plank-pattern
+```
+Fallback only if plugin CLI is unavailable (never both):
+```sh
+claude mcp add --transport http plank-pattern https://plankpattern.co/mcp
+```
 
-## Verify the connection
+### Antigravity
+Primary (native plugin — `mcp_config.json` + skill):
+```sh
+agy plugin install https://github.com/plank-pattern/plankpattern-agent-plugin
+```
+Or `/plugin` / **Customizations -> Marketplace**. Fallback (merge `~/.gemini/config/mcp_config.json`):
+```json
+{"mcpServers":{"plank-pattern":{"url":"https://plankpattern.co/mcp"}}}
+```
 
-Once the user completes OAuth sign-in in their browser:
+### Codex CLI
+```sh
+codex mcp add plank-pattern --url https://plankpattern.co/mcp
+```
+Then tell the user to run `codex mcp login plank-pattern`.
 
-1. Call `server_about` to confirm authentication and active scopes.
-2. Call `catalogue_search` (for example, query `"desk"` or `"bookshelf"`) to confirm read access.
-3. Read `pnp://agent-reference/quickstart` via MCP resources (or call `language_get` if the host does not expose MCP resources) before authoring any original `.kdl` design.
-4. Load [`skills/plank-pattern-design/SKILL.md`](skills/plank-pattern-design/SKILL.md) if your client does not automatically import skills from the MCP server.
+### Cursor
+Merge into `~/.cursor/mcp.json` (or `.cursor/mcp.json`):
+```json
+{"mcpServers":{"plank-pattern":{"url":"https://plankpattern.co/mcp"}}}
+```
+Or local plugin: `git clone https://github.com/plank-pattern/plankpattern-agent-plugin ~/.cursor/plugins/local/plank-pattern`.
+
+### VS Code Copilot
+```sh
+code --add-mcp '{"name":"plank-pattern","type":"http","url":"https://plankpattern.co/mcp"}'
+```
+Or merge `.vscode/mcp.json`: `{"servers":{"plank-pattern":{"type":"http","url":"https://plankpattern.co/mcp"}}}`.
+
+### OpenCode
+Merge `opencode.json`: `{"mcp":{"plank-pattern":{"type":"remote","url":"https://plankpattern.co/mcp"}}}`.
+Then tell the user to run `opencode mcp auth plank-pattern`.
+
+### Claude (web, Desktop, Cowork)
+Do not run shell commands. Print these 3 steps:
+1. Open **Customize -> Plugins** and add `https://github.com/plank-pattern/plankpattern-agent-plugin` (or **Customize -> Connectors -> + -> Add custom connector**, Name `Plank & Pattern`, URL `https://plankpattern.co/mcp`).
+2. Click **Connect** and finish OAuth sign-in.
+3. Start a new chat (syncs across web, Desktop, mobile, Cowork).
+
+### ChatGPT (chatgpt.com)
+Do not run shell commands. Print these 3 steps:
+1. Enable **Developer Mode** under **Settings -> Security & Login / Advanced Settings** if required.
+2. Open **Apps / Connectors -> + -> Add custom MCP server** (Name `Plank & Pattern`, URL `https://plankpattern.co/mcp`, Auth **OAuth**).
+3. Acknowledge the prompt and finish OAuth sign-in.
+
+## Reload, sign in, and verify
+
+1. **Reload/restart** the session so the MCP server loads.
+2. **Sign in** via browser OAuth 2.1 when prompted (`/mcp` -> Authenticate, `codex mcp login plank-pattern`, `opencode mcp auth plank-pattern`, or Connect).
+3. **Verify** with read-only `catalogue_search` (`query: "desk"`) or `language_get`. On `401 Unauthorized`, finish browser OAuth and retry; on success, setup is ready.

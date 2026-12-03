@@ -144,6 +144,7 @@ Add [`configs/cursor.mcp.json`](configs/cursor.mcp.json) to `~/.cursor/mcp.json`
 | `plugin.json`, `mcp.json` | Agent Plugins 1.0 manifest and MCP server config (VS Code, Copilot CLI, Cursor, OpenAI) |
 | `mcp_config.json` | Antigravity native plugin MCP server config (discovered alongside `plugin.json` and `skills/`) |
 | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude & Claude Code plugin and self-hosted marketplace manifests |
+| `.codex-plugin/plugin.json` | Codex plugin manifest |
 | `.cursor-plugin/plugin.json` | Cursor Marketplace plugin manifest |
 | `server.json` | Official MCP Registry manifest (`co.plankpattern/plank-pattern`) |
 | `skills/plank-pattern-design/SKILL.md` | Bundled `plank-pattern-design` skill (plus `agents/openai.yaml`) |
